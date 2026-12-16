@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REAL BATTLE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101820;color:white;font-family:Arial;text-align:center}
+header{padding:15px;background:#172733;font-size:24px;font-weight:bold}
+#area{position:relative;height:70vh;background:#263b43;overflow:hidden}
+video{width:100%;height:100%;object-fit:cover}
+#target{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:75px;height:75px;border:4px solid #ff4141;border-radius:50%;display:none}
+#target:after{content:"";position:absolute;inset:20px;border:3px solid #ff4141;border-radius:50%}
+#info{padding:12px;font-size:18px}
+button{padding:15px 25px;margin:8px;border:0;border-radius:10px;background:#18a558;color:white;font-size:17px}
+#aim{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:38px;color:#7cffc1;pointer-events:none}
+</style>
+</head>
+<body>
+<header>REAL BATTLE</header>
+<div id="area">
+<video id="camera" autoplay playsinline muted></video>
+<div id="target"></div>
+<div id="aim">＋</div>
+</div>
+<div id="info">Puan: <span id="score">0</span></div>
+<button onclick="startCamera()">KAMERAYI AÇ</button>
+<button onclick="showTarget()">HEDEFİ BUL</button>
+<button onclick="hit()">VUR</button>
+<p id="message">Oyuna başlamak için kamerayı aç.</p>
+<script>
+let score=0;
+let active=false;
+async function startCamera(){
+try{
+const stream=await navigator.mediaDevices.getUserMedia({
+video:{facingMode:{ideal:"environment"}},audio:false
+});
+document.getElementById("camera").srcObject=stream;
+document.getElementById("message").textContent="Kamera açıldı! Hedefi bul.";
+}catch(e){
+document.getElementById("message").textContent="Kamera açılamadı. İzinleri kontrol et.";
+}
+}
+function showTarget(){
+let t=document.getElementById("target");
+t.style.display="block";
+t.style.left=(20+Math.random()*60)+"%";
+t.style.top=(20+Math.random()*60)+"%";
+active=true;
+document.getElementById("message").textContent="Hedef ekranda! Kırmızı halkaya dokun.";
+}
+document.getElementById("target").onclick=hit;
+function hit(){
+if(!active)return;
+score+=10;
+document.getElementById("score").textContent=score;
+document.getElementById("target").style.display="none";
+active=false;
+document.getElementById("message").textContent="Başarılı! 10 puan kazandın.";
+}
+</script>
+</body>
+</html>
